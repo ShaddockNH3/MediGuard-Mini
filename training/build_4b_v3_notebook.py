@@ -262,7 +262,7 @@ try:
     print_summary_table(OUT_ROOT)
     preds_cand = OUT_ROOT / ('eval_grpo_gold180_preds.jsonl' if (OUT_ROOT / 'eval_grpo_gold180_preds.jsonl').exists() else 'eval_sft_gold180_preds.jsonl')
     if preds_cand.exists() and Path('eval/run_system_ab.py').exists():
-        run_cmd(['python', 'eval/run_system_ab.py', '--gold', GOLD_180, '--guard-preds', str(preds_cand), '--out-prefix', str(OUT_ROOT / 'system_ab_gold180')], 'System A/B L1+L2')
+        run_cmd(['python', 'eval/run_system_ab.py', '--gold', GOLD_180, '--guard-preds', str(preds_cand), '--out-json', str(OUT_ROOT / 'system_ab_gold180.json')], 'System A/B L1+L2')
     run_status['ok'] = True
 except Exception as exc:
     run_status['error'] = f'{type(exc).__name__}: {exc}'
