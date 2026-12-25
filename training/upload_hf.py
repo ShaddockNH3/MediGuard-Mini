@@ -101,6 +101,51 @@ tags:
 
 代码与评测协议见 [MediGuard-Mini](https://github.com/ShaddockNH3/MediGuard-Mini)。仅供工程研究与预问诊分流参考，不构成医疗诊断或处方建议。
 """,
+    "2b-sft-grpo": """---
+language:
+- zh
+license: mit
+base_model: Qwen/Qwen3.5-2B
+tags:
+- medical
+- triage
+- lora
+- grpo
+- mediguard
+---
+
+# MediGuard-Mini (Qwen3.5-2B SFT + GRPO Adapter, 消融归档)
+
+基于 `2B SFT` 合并权重叠加偏斜池 GRPO 训练的 LoRA Adapter（科研消融归档）。
+
+- `guard_gold_180` (`RED=42`): Schema `100.0%`、召回 `78.6% (33/42)`（真实 `2/10`）、误报 `1.5%`、科室 `92.8%`、错科 F1 `92.3%`。
+- `holdout_blind` (120): 误报 `1.7%`、科室 `96.7%`、错科 F1 `95.1%`。
+
+仅供研究复现与对照，生产请优先使用 [`ShaddockNH3/mediguard-mini-4b`](https://huggingface.co/ShaddockNH3/mediguard-mini-4b) 或 [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B)。
+""",
+    "4b-sft-grpo": """---
+language:
+- zh
+license: mit
+base_model: Qwen/Qwen3.5-4B
+tags:
+- medical
+- triage
+- lora
+- grpo
+- mediguard
+---
+
+# MediGuard-Mini (Qwen3.5-4B SFT + GRPO Adapter, 消融归档)
+
+基于 `4B SFT` 合并权重叠加偏斜池 GRPO（真实 `GREEN:RED = 4.9:1`，漏报净 `-2.5`）训练的 LoRA Adapter（科研消融归档）。
+
+- `guard_gold_180` (`RED=42`): Schema `100.0%`、召回 `85.7% (36/42)`（真实 `4/10`）、误报 `0.0%`、科室 `96.1%`、错科 F1 `97.4%`。
+- `holdout_blind` (120): 误报 `0.9%`、科室 `95.8%`、错科 F1 `93.8%`。
+- `val_170` (`RED=22`): 误报 `0.0%`、科室 `92.3%`、Reward `2.1824`。
+
+仅供研究复现与对照，推荐改用修复分布偏斜后的 [`ShaddockNH3/mediguard-mini-4b`](https://huggingface.co/ShaddockNH3/mediguard-mini-4b)（真实 `RED` `9/10`、科室 `99.4%`）。
+""",
 }
 
 
@@ -115,8 +160,10 @@ def main() -> None:
     token = os.getenv("HF_TOKEN", "").strip()
     if not token:
         raise SystemExit("缺少 HF_TOKEN 环境变量（请先 export HF_TOKEN=...，勿硬编码进代码）")
-    if not args.model_dir.exists() or not (args.model_dir / "config.json").exists():
-        raise SystemExit(f"无效模型目录（缺少 config.json）：{args.model_dir}")
+    if not args.model_dir.exists() or not (
+        (args.model_dir / "config.json").exists() or (args.model_dir / "adapter_config.json").exists()
+    ):
+        raise SystemExit(f"无效模型/Adapter 目录（缺少 config.json 或 adapter_config.json）：{args.model_dir}")
 
     from huggingface_hub import HfApi
 

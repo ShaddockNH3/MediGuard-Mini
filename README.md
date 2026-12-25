@@ -26,9 +26,9 @@
 
 主要结论：
 
-- **默认推荐**：零微调 Qwen3.5-4B Base 做到 42/42 急危召回、0.0% 误报和 782 ms 延迟（比挂 LoRA 快约 38%）。
-- **最佳微调版**：跳过 SFT、直接从 4B Base 用「真实 1:1 均衡池 + -5.0 漏报惩罚」跑 GRPO，真实 RED 召回从偏斜版的 4/10 拉回 **9/10（41/42）**，同时保持 0.0% 误报、**99.4% 科室准确度（179/180）** 和 100.0% 错科 F1。
-- **轻量备选**：Qwen3.5-2B SFT（4-bit 约 1.5 GB，527 ms）适合做错科识别和 JSON 校验，但真实急危召回仅 3/10，必须配合 L1 和云端 L3，不能单独拦截急诊。
+- **默认推荐（自研最佳微调版）**：`ShaddockNH3/mediguard-mini-4b`（跳过 SFT、直接从 4B Base 用「真实 1:1 均衡池 + -5.0 漏报惩罚」跑 GRPO），真实 RED 召回从偏斜版的 4/10 拉回 **9/10（41/42）**，同时保持 0.0% 误报、**99.4% 科室准确度（179/180）** 和 100.0% 错科 F1。
+- **官方基座对照**：零微调 `Qwen/Qwen3.5-4B` Base 做到 42/42 急危召回、0.0% 误报和 782 ms 延迟（比挂 LoRA 快约 38%），可随时作为零训练备选切换。
+- **轻量备选**：`ShaddockNH3/mediguard-mini-2b`（Qwen3.5-2B SFT，4-bit 约 1.5 GB，527 ms）适合做错科识别和 JSON 校验，但真实急危召回仅 3/10，必须配合 L1 和云端 L3，不能单独拦截急诊。
 
 ## 快速开始
 
@@ -77,7 +77,7 @@ uv run python eval/run_system_ab.py \
 | :--- | :--- | :--- |
 | `ENABLE_GUARD` | `0` | 设为 `1` 开启 L2 前置守卫 |
 | `GUARD_BASE_URL` | `http://localhost:8001/v1` | OpenAI 兼容接口地址 |
-| `GUARD_MODEL` | `Qwen/Qwen3.5-4B` | 直接从 Hugging Face 拉取 |
+| `GUARD_MODEL` | `ShaddockNH3/mediguard-mini-4b` | 默认自研均衡 GRPO 权重（备选 `Qwen/Qwen3.5-4B`） |
 | `GUARD_MAX_TOKENS` | `256` | 限制输出长度和尾延迟 |
 | `GUARD_DISABLE_THINKING` | `1` | 关闭思考模式直出 JSON |
 
