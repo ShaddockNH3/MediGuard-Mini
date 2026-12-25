@@ -4,7 +4,7 @@
   export HF_TOKEN="hf_..."
   uv run python training/upload_hf.py \
     --model-dir /path/to/2b_sft_merged \
-    --repo-id ShaddockNH3/mediguard-mini-2b \
+    --repo-id ShaddockNH3/mediguard-mini-2b-sft \
     --variant 2b-sft
 """
 
@@ -121,7 +121,7 @@ tags:
 - `guard_gold_180` (`RED=42`): Schema `100.0%`、召回 `78.6% (33/42)`（真实 `2/10`）、误报 `1.5%`、科室 `92.8%`、错科 F1 `92.3%`。
 - `holdout_blind` (120): 误报 `1.7%`、科室 `96.7%`、错科 F1 `95.1%`。
 
-仅供研究复现与对照，生产请优先使用 [`ShaddockNH3/mediguard-mini-4b`](https://huggingface.co/ShaddockNH3/mediguard-mini-4b) 或 [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B)。
+仅供研究复现与对照，生产请优先使用 [`ShaddockNH3/mediguard-mini-4b-grpo`](https://huggingface.co/ShaddockNH3/mediguard-mini-4b-grpo) 或 [`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B)。
 """,
     "4b-sft-grpo": """---
 language:
@@ -144,7 +144,7 @@ tags:
 - `holdout_blind` (120): 误报 `0.9%`、科室 `95.8%`、错科 F1 `93.8%`。
 - `val_170` (`RED=22`): 误报 `0.0%`、科室 `92.3%`、Reward `2.1824`。
 
-仅供研究复现与对照，推荐改用修复分布偏斜后的 [`ShaddockNH3/mediguard-mini-4b`](https://huggingface.co/ShaddockNH3/mediguard-mini-4b)（真实 `RED` `9/10`、科室 `99.4%`）。
+仅供研究复现与对照，推荐改用修复分布偏斜后的 [`ShaddockNH3/mediguard-mini-4b-grpo`](https://huggingface.co/ShaddockNH3/mediguard-mini-4b-grpo)（真实 `RED` `9/10`、科室 `99.4%`）。
 """,
 }
 
@@ -152,7 +152,7 @@ tags:
 def main() -> None:
     parser = argparse.ArgumentParser(description="上传 MediGuard-Mini 合并权重至 Hugging Face Hub")
     parser.add_argument("--model-dir", type=Path, required=True, help="merged safetensors 目录")
-    parser.add_argument("--repo-id", type=str, required=True, help="例如 ShaddockNH3/mediguard-mini-2b")
+    parser.add_argument("--repo-id", type=str, required=True, help="例如 ShaddockNH3/mediguard-mini-2b-sft")
     parser.add_argument("--variant", choices=sorted(MODEL_CARDS), default="2b-sft")
     parser.add_argument("--private", action="store_true")
     args = parser.parse_args()

@@ -22,12 +22,12 @@
 | Qwen3.5-2B SFT | 100.0% | 81.0% (34/42) | 3/10 | 0.8% | 93.9% | 94.7% |
 | Qwen3.5-2B SFT + GRPO | 100.0% | 78.6% (33/42) | 2/10 | 1.5% | 92.8% | 92.3% |
 
-为什么默认选 `ShaddockNH3/mediguard-mini-4b`（Qwen3.5-4B Base + 均衡 GRPO）：
+为什么默认选 `ShaddockNH3/mediguard-mini-4b-grpo`（Qwen3.5-4B Base + 均衡 GRPO）：
 
 - 跳过 SFT 直接从 4B Base 跑 GRPO，把真实语料里普通和急危压到 1:1 并将漏报惩罚加重到 -5.0，真实 RED 从偏斜版的 4/10 拉回 9/10。
 - 对比 4B Base，它在 `guard_gold_180` 上科室准确度从 93.9% 提到 99.4%（179/180），综合 Reward 更高（2.3456 vs 2.3283）；在未见验证集 `val_170` 上误报从 5.5% 降到 3.9%，科室准确度从 85.9% 提到 90.0%。
 - 代价是 `guard_gold_180` 上少抓 1 条急危（41/42），且推理慢一些（1298 ms vs 782 ms）。如果你更看重急危敏感度和速度，直接切回 `Qwen/Qwen3.5-4B` 就行。
-- 显存很紧、只用来判错科和吐 JSON，可以选用 `ShaddockNH3/mediguard-mini-2b`（4-bit 约 1.5 GB，527 ms），但它真实急危只抓到 3/10，必须接 L1 规则和云端复核。
+- 显存很紧、只用来判错科和吐 JSON，可以选用 `ShaddockNH3/mediguard-mini-2b-sft`（4-bit 约 1.5 GB，527 ms），但它真实急危只抓到 3/10，必须接 L1 规则和云端复核。
 
 ## 快速开始
 
@@ -76,7 +76,7 @@ uv run python eval/run_system_ab.py \
 | :--- | :--- | :--- |
 | `ENABLE_GUARD` | `0` | 设为 `1` 开启 L2 守卫 |
 | `GUARD_BASE_URL` | `http://localhost:8001/v1` | OpenAI 兼容接口地址 |
-| `GUARD_MODEL` | `ShaddockNH3/mediguard-mini-4b` | 可切换 `Qwen/Qwen3.5-4B` 或 `ShaddockNH3/mediguard-mini-2b` |
+| `GUARD_MODEL` | `ShaddockNH3/mediguard-mini-4b-grpo` | 可切换 `Qwen/Qwen3.5-4B` 或 `ShaddockNH3/mediguard-mini-2b-sft` |
 | `GUARD_MAX_TOKENS` | `256` | 限制输出长度 |
 | `GUARD_DISABLE_THINKING` | `1` | 关闭思考模式直出 JSON |
 
