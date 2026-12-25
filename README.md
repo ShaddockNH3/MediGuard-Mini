@@ -52,7 +52,7 @@ uv run python training/train_grpo.py --dry-run
 | :--- | :--- | :--- |
 | `ENABLE_GUARD` | `0` | 设为 `1` 启用 L2 前置守卫 |
 | `GUARD_BASE_URL` | `http://localhost:8001/v1` | OpenAI 兼容推理服务地址 |
-| `GUARD_MODEL` | `mediguard-mini-4b` | 服务模型名（`2B` 错科器可填 `mediguard-mini-2b`） |
+| `GUARD_MODEL` | `mediguard-mini-2b` | 服务模型名（配合 L1+L3 使用；单模型急诊兜底可选 `Qwen3.5-4B` Base） |
 | `GUARD_MAX_TOKENS` | `256` | 防生成越界或长尾延迟 |
 | `GUARD_DISABLE_THINKING` | `1` | 对 `Qwen3.5` 关闭思考模式直出 JSON |
 
