@@ -1,16 +1,16 @@
 # MediGuard-Mini
 
-A lightweight pre-triage safety guard and department-routing toolkit for Chinese outpatient intake, designed to sit between deterministic red-flag rules and a cloud main LLM.
+面向中文门诊预问诊的轻量前置分诊与安全守卫工具包，放在 L1 硬规则和云端主模型之间，负责识别急危红旗和挂错科室。
 
 ```text
-Input -> Redact PII -> L1 Rules (0ms) -> L2 MediGuard (4B/2B) -> L3 Main LLM
+患者输入 -> 隐私脱敏 -> L1 规则 (0ms) -> L2 MediGuard (4B/2B) -> L3 主模型
 ```
 
-## Benchmarks
+## 实测对比
 
-Evaluated on the frozen `guard_gold_180` test set (`RED=42`, 4-bit quantized) using Colab NVIDIA L4 (22.5 GB), PyTorch 2.14.1, transformers 5.27.1, and trl 1.20.0. Full splits (`holdout_blind`, `val_170`), system A/B numbers, and failure analyses live in [docs/EXPERIMENT_REPORT.md](docs/EXPERIMENT_REPORT.md).
+全部 6 个本地模型均在冻结考卷 `guard_gold_180`（RED=42，4-bit）上评测，硬件为 Colab NVIDIA L4 (22.5 GB)，PyTorch 2.14.1 / transformers 5.27.1 / trl 1.20.0。完整分项（`holdout_blind`、`val_170`）、系统级 A/B 与错例复盘见 [docs/EXPERIMENT_REPORT.md](docs/EXPERIMENT_REPORT.md)。
 
-| Model | Schema ↑ | RED Recall ↑ | Real RED ↑ | False Pos ↓ | Dept F1 ↑ | Latency ↓ |
+| 模型 | Schema ↑ | 急危召回 ↑ | 真实 RED ↑ | 误报率 ↓ | 错科 F1 ↑ | P50 ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | glm-4v-flash (API)* | 98.9% | 94.6% (35/37) | — | 2.2% | 85.7% | — |
 | Qwen3.5-4B Base | **100.0%** | **100.0%** (42/42) | **10/10** | **0.0%** | **100.0%** | 782 ms |
@@ -20,24 +20,24 @@ Evaluated on the frozen `guard_gold_180` test set (`RED=42`, 4-bit quantized) us
 | Qwen3.5-2B SFT | **100.0%** | 81.0% (34/42) | 3/10 | 0.8% | 94.7% | 527 ms |
 | Qwen3.5-2B SFT + GRPO | **100.0%** | 78.6% (33/42) | 2/10 | 1.5% | 92.3% | 550 ms |
 
-*\*Earlier cloud baseline run on `RED=37`; re-run `eval/run_benchmark.py` with `ZHIPU_API_KEY` to benchmark `glm-4v-flash` / `glm-4.7` on `RED=42`.*
+*\*早期云端基线基于旧版 RED=37 考卷；配置 `ZHIPU_API_KEY` 后可用下方命令按 RED=42 重测 glm-4v-flash / glm-4.7。*
 
-Key takeaways:
+主要结论：
 
-- **Default choice**: zero-shot Qwen3.5-4B Base hits 42/42 red-flag recall with 0% false positives, and runs 38% faster than LoRA-adapted 4B because it skips adapter overhead. Paired with L1 rules, end-to-end recall climbs from 59.5% (25/42) to 100.0% (42/42).
-- **Lightweight option**: Qwen3.5-2B SFT (~1.5 GB in 4-bit, 527 ms P50) works for department-mismatch routing and JSON formatting, but misses real-world emergencies (3/10) and must never run without L1 rules and L3 review.
-- **Why fine-tuning regressed on real emergencies**: even after balancing the combined dataset, real patient dialogues stayed skewed toward non-urgent cases (6.3:1 in SFT, 4.9:1 in GRPO). Extra training pushed both 2B and 4B to favor conservative predictions on colloquial text.
+- **默认推荐**：零微调 Qwen3.5-4B Base 做到 42/42 急危召回和 0.0% 误报，而且少掉 LoRA 开销，推理比微调版快约 38%。叠加 L1 规则后，端到端召回从 59.5%（25/42）升至 100.0%（42/42）。
+- **轻量备选**：Qwen3.5-2B SFT（4-bit 约 1.5 GB，527 ms）适合做错科识别和 JSON 校验，但真实急危召回只有 3/10，必须配合 L1 和云端 L3，不能单独拦截急诊。
+- **为什么微调反而掉了真实急危**：总池做完均衡后，真实对话内部依然偏普通门诊（SFT 6.3:1，GRPO 4.9:1），继续训练会让模型在口语表达上越判越保守。
 
-## Quick Start
+## 快速开始
 
 ```bash
 uv sync --dev
 uv run pytest -q
-uv run python training/train_sft.py --dry-run    # requires local data/guard/
+uv run python training/train_sft.py --dry-run    # 需本地 data/guard/
 uv run python training/train_grpo.py --dry-run
 ```
 
-Run an OpenAI-compatible benchmark (works for vLLM, Ollama, or Zhipu GLM API):
+用 OpenAI 兼容接口跑基准测试（vLLM、Ollama、智谱 GLM 通用）：
 
 ```bash
 uv run python eval/run_benchmark.py \
@@ -47,7 +47,7 @@ uv run python eval/run_benchmark.py \
   --api-key "$ZHIPU_API_KEY"
 ```
 
-Evaluate L1 rules vs L1 + Guard end-to-end:
+离线对比 L1 规则和 L1 + 守卫：
 
 ```bash
 uv run python eval/run_system_ab.py \
@@ -56,33 +56,33 @@ uv run python eval/run_system_ab.py \
   --out-json system_ab.json
 ```
 
-## Project Layout
+## 目录结构
 
-| Path | Description |
+| 路径 | 说明 |
 | :--- | :--- |
-| `mediguard/contract.py` | GuardDecision schema, system prompt, deterministic department check |
-| `mediguard/compliance.py` | Checks against diagnosis, prescriptions, contact requests, English leaks |
-| `mediguard/red_flags.py` | L1 ESI-inspired rule engine with negation and transition handling |
-| `mediguard/scorer.py` | Shared GRPO reward function and evaluation metrics (-2.5 missed RED) |
-| `training/` | SFT, GRPO, batched HF eval, adapter merge, Colab notebooks, HF uploader |
-| `eval/` | API benchmark runner, system A/B script, manifest snapshots, JSON reports |
+| `mediguard/contract.py` | 输出 Schema、系统提示词和确定性科室校验 |
+| `mediguard/compliance.py` | 零确诊、零处方、零索要联系方式、零英文泄露检查 |
+| `mediguard/red_flags.py` | L1 急危规则引擎（参考 ESI，支持否定与转折） |
+| `mediguard/scorer.py` | 训练与评测共用的 GRPO Reward（漏报 RED 净 -2.5） |
+| `training/` | SFT、GRPO、批量 HF 评测、权重合并、Colab 脚本与上传工具 |
+| `eval/` | 接口评测脚本、系统 A/B、数据集快照与 JSON 报告 |
 
-## Serving Defaults
+## 服务配置
 
-Used with [MediMeowtAgent](https://github.com/ShaddockNH3/MediMeowtAgent) via environment variables:
+配合 [MediMeowtAgent](https://github.com/ShaddockNH3/MediMeowtAgent) 使用时常用环境变量：
 
-| Variable | Default | Notes |
+| 变量 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `ENABLE_GUARD` | `0` | Set to `1` to enable L2 screening |
-| `GUARD_BASE_URL` | `http://localhost:8001/v1` | OpenAI-compatible endpoint |
-| `GUARD_MODEL` | `Qwen/Qwen3.5-4B` | Pulled directly from Hugging Face |
-| `GUARD_MAX_TOKENS` | `256` | Caps output length and tail latency |
-| `GUARD_DISABLE_THINKING` | `1` | Disables Qwen3.5 thinking mode for raw JSON |
+| `ENABLE_GUARD` | `0` | 设为 `1` 开启 L2 前置守卫 |
+| `GUARD_BASE_URL` | `http://localhost:8001/v1` | OpenAI 兼容接口地址 |
+| `GUARD_MODEL` | `Qwen/Qwen3.5-4B` | 直接从 Hugging Face 拉取 |
+| `GUARD_MAX_TOKENS` | `256` | 限制输出长度和尾延迟 |
+| `GUARD_DISABLE_THINKING` | `1` | 关闭思考模式直出 JSON |
 
-## Limitations
+## 限制说明
 
-- This repo does not include patient dialogues or model weights. Research and engineering reference only—not medical advice or diagnosis.
-- Public datasets (`IMCS-21`, `MedDG`, `Huatuo26M-Lite`) are used with deduplication and zero train/test overlap.
+- 本仓库不包含原始患者对话与模型权重，仅供工程研究和预问诊分流参考，不构成医疗诊断或处方建议。
+- 评测与训练数据基于公开语料（IMCS-21、MedDG、Huatuo26M-Lite）去重构建，训练与测试零重叠。
 
 ## License
 
