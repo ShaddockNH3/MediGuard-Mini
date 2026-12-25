@@ -1,7 +1,5 @@
 # MediGuard-Mini
 
-> 面向中文门诊预问诊的前置分诊与安全守卫 —— 拦截急危红旗，识别挂错科室，本地 4-bit 轻松跑。
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
@@ -11,10 +9,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Qwen3.5-4B%20%2F%202B-7B61FF" alt="Qwen3.5" />
-  <img src="https://img.shields.io/badge/Hugging%20Face-5%20models-FFD21E?logo=huggingface&amp;logoColor=black" alt="Hugging Face 5 models" />
-  <img src="https://img.shields.io/badge/MLX%204--bit-2.2%20GB-333333?logo=apple&amp;logoColor=white" alt="MLX 4-bit" />
-  <img src="https://img.shields.io/badge/License-MIT-d97b8f" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Python-%3E%3D3.11-3776AB?logo=python&amp;logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Qwen3.5-4B%20%2F%202B-615CED" alt="Qwen3.5" />
+  <a href="https://huggingface.co/ShaddockNH3"><img src="https://img.shields.io/badge/Hugging%20Face-5%20models-FFD21E?logo=huggingface&amp;logoColor=black" alt="Hugging Face 5 models" /></a>
+  <img src="https://img.shields.io/badge/MLX-4--bit-333333?logo=apple&amp;logoColor=white" alt="MLX 4-bit" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-d97b8f" alt="MIT License" /></a>
 </p>
 
 <p align="center">
