@@ -34,15 +34,19 @@ def load_prompts(path: Path, limit: int = 0) -> list[dict[str, Any]]:
     return rows[:limit] if limit > 0 else rows
 
 
+_MISSED_RED_NET = -2.5
+
+
 def guard_reward_func(completions: list[Any], gold: list[dict[str, Any]], **kwargs: Any) -> list[float]:
-    """与离线评测 100% 一致的确定性 Reward 函数。"""
+    """与离线评测一致的确定性 Reward 函数（默认漏报 RED 净 -2.5，可通过 --missed-red-net 调整）。"""
+    penalty = _MISSED_RED_NET - 0.5  # 抵消合法 JSON 的 +0.5，使纯漏报净得分精确等于 _MISSED_RED_NET
     rewards: list[float] = []
     for comp, g in zip(completions, gold, strict=True):
         if isinstance(comp, list) and comp:
             raw_text = str(comp[-1].get("content") or "")
         else:
             raw_text = str(comp or "")
-        rewards.append(compute_grpo_reward(raw_text, g).total)
+        rewards.append(compute_grpo_reward(raw_text, g, missed_red_penalty=penalty).total)
     return rewards
 
 
@@ -67,6 +71,7 @@ def main() -> None:
     parser.add_argument("--num-generations", type=int, default=4)
     parser.add_argument("--max-completion-length", type=int, default=256)
     parser.add_argument("--temperature", type=float, default=1.0, help="采样温度（提高到 1.0 有助打破 SFT 熵塌缩与零方差）")
+    parser.add_argument("--missed-red-net", type=float, default=-2.5, help="漏报 RED 的净得分（默认 -2.5，可设为 -5.0 强化真实急危召回）")
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--grad-accum", type=int, default=8)
     parser.add_argument("--lr", type=float, default=1e-5)
@@ -79,6 +84,8 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="仅校验 GRPO 数据集与 Reward 满分自检")
     args = parser.parse_args()
 
+    global _MISSED_RED_NET
+    _MISSED_RED_NET = float(args.missed_red_net)
     rows = load_prompts(args.prompts_file, limit=args.max_samples)
     bad = 0
     for r in rows:

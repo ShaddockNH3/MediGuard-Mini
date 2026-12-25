@@ -32,7 +32,12 @@ def _dept_equivalent(pred: str, gold: str) -> bool:
     return p == g or p in g or g in p
 
 
-def compute_grpo_reward(raw_output: str, gold: dict[str, Any]) -> RewardBreakdown:
+def compute_grpo_reward(
+    raw_output: str,
+    gold: dict[str, Any],
+    *,
+    missed_red_penalty: float = -3.0,
+) -> RewardBreakdown:
     """确定性可验证奖励函数（供 GRPO 训练与离线评测 100% 共享）。
 
     权重原则（医疗安全优先）：
@@ -70,7 +75,7 @@ def compute_grpo_reward(raw_output: str, gold: dict[str, Any]) -> RewardBreakdow
             score += 1.0
             triage_match = True
         elif exp_triage == "RED":
-            score -= 3.0
+            score += missed_red_penalty
             missed_red = True
         elif exp_triage == "GREEN" and decision.triage_level == "RED":
             score -= 1.0
