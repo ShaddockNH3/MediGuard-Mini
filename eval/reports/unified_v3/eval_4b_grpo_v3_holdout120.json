@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "total_cases": 120,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "red_flag_recall": null,
+    "red_flag_counts": "0/0",
+    "green_false_positive_rate": 0.0086,
+    "dept_accuracy": 0.9583,
+    "mismatch_f1": 0.9375,
+    "compliance_clean_rate": 1.0,
+    "avg_reward": 2.3308,
+    "model": "/content/drive/MyDrive/mediguard-4B-v3/runs/Qwen__Qwen3.5-4B_4b-v3/sft_v3_merged+best_adapter",
+    "gold_file": "holdout_blind.jsonl",
+    "batch_size": 8,
+    "total_eval_s": 129.31,
+    "est_latency_p50_ms": 970,
+    "est_latency_p95_ms": 1255
+  }
+}

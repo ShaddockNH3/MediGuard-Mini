@@ -1,0 +1,21 @@
+{
+  "total_cases": 180,
+  "red_total": 42,
+  "green_total": 130,
+  "l1_only": {
+    "red_recall": 0.5952,
+    "red_counts": "25/42",
+    "green_fp_rate": 0.0,
+    "green_fp_counts": "0/130"
+  },
+  "l1_plus_guard": {
+    "red_recall": 1.0,
+    "red_counts": "42/42",
+    "green_fp_rate": 0.0,
+    "green_fp_counts": "0/130",
+    "guard_called_cases": 155,
+    "guard_rescued_l1_missed_red": 17,
+    "guard_extra_green_fp": 0,
+    "cloud_bypass_rate_after_l1": 0.1097
+  }
+}

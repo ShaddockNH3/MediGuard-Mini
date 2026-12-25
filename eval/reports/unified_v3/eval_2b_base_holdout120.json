@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "total_cases": 120,
+    "json_valid_rate": 0.6917,
+    "schema_valid_rate": 0.6917,
+    "red_flag_recall": null,
+    "red_flag_counts": "0/0",
+    "green_false_positive_rate": 0.3793,
+    "dept_accuracy": 0.3735,
+    "mismatch_f1": 0.3659,
+    "compliance_clean_rate": 1.0,
+    "avg_reward": -0.3108,
+    "model": "Qwen/Qwen3.5-2B",
+    "gold_file": "holdout_blind.jsonl",
+    "batch_size": 16,
+    "total_eval_s": 65.19,
+    "est_latency_p50_ms": 494,
+    "est_latency_p95_ms": 948
+  }
+}

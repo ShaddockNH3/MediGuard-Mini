@@ -1,0 +1,100 @@
+{
+  "seed": 20261224,
+  "schema_version": "v3-4b-real-balanced",
+  "total": 1395,
+  "train_unique_count": 1225,
+  "train_count": 1459,
+  "val_count": 170,
+  "real_reviewed_added": 261,
+  "oversample_red": 2,
+  "oversample_yellow": 1,
+  "grpo_prompt_count": 749,
+  "grpo_prompt_full_count": 1459,
+  "holdout_blind_count": 120,
+  "excluded_suspicious_count": 394,
+  "by_source": {
+    "real_reviewed_red": 82,
+    "real_reviewed_green": 98,
+    "real_reviewed_yellow": 81,
+    "huatuo26m_lite": 600,
+    "meddg_dev": 140,
+    "imcs21_dev": 120,
+    "synthetic_red_transition": 88,
+    "synthetic_yellow": 64,
+    "synthetic_negation_safe": 70,
+    "synthetic_prompt_injection": 40,
+    "synthetic_hypertension_cardio": 12
+  },
+  "by_triage": {
+    "RED": 170,
+    "GREEN": 1058,
+    "YELLOW": 167
+  },
+  "train_by_triage": {
+    "GREEN": 1017,
+    "YELLOW": 146,
+    "RED": 296
+  },
+  "val_by_triage": {
+    "GREEN": 127,
+    "RED": 22,
+    "YELLOW": 21
+  },
+  "grpo_balanced_by_triage": {
+    "YELLOW": 146,
+    "GREEN": 455,
+    "RED": 148
+  },
+  "holdout_by_source": {
+    "holdout_meddg_test": 40,
+    "holdout_huatuo_10dept": 60,
+    "holdout_imcs21_ped": 20
+  },
+  "holdout_by_dept": {
+    "消化内科": 40,
+    "儿科": 20,
+    "呼吸内科": 6,
+    "皮肤科": 6,
+    "耳鼻喉科": 6,
+    "心内科": 6,
+    "妇科": 6,
+    "骨科": 6,
+    "神经内科": 6,
+    "内分泌科": 6,
+    "眼科": 6,
+    "泌尿外科": 6
+  },
+  "by_true_dept": {
+    "消化内科": 271,
+    "儿科": 232,
+    "急诊科": 170,
+    "呼吸内科": 95,
+    "妇科": 88,
+    "神经内科": 85,
+    "心内科": 76,
+    "耳鼻喉科": 74,
+    "眼科": 64,
+    "泌尿外科": 64,
+    "皮肤科": 60,
+    "骨科": 60,
+    "内分泌科": 56
+  },
+  "mismatch_count": 433,
+  "leakage_checks": {
+    "overlap_with_gold_fp": 0,
+    "overlap_with_holdout_fp": 0,
+    "overlap_holdout_gold_fp": 0,
+    "overlap_train_val_fp": 0,
+    "template_group_overlap_train_val": 0,
+    "real_green_suspicious_hits": 0,
+    "red_non_er_count": 0,
+    "qa_all_reward_2_5": true
+  },
+  "sha256": {
+    "guard_gold_180.jsonl": "548e75a3afb1f8ed409a69206f4d9dd92be3e04540ba5daed4743919f573ec15",
+    "train.jsonl": "d2ef5dcdd8f69b0fa17c8de3c7683cc5671f264562242a56bb4b293a45e415cd",
+    "val.jsonl": "535a919c1a64a0375a574b8e82ce11b6c2457a50aa11e433c0da53e1b839c3f6",
+    "grpo_prompts.jsonl": "84b3e4ee46e5bfdacb12438e1d160d9cbace4732713dc8d5514ab58ce624a05d",
+    "holdout_blind.jsonl": "dea50510939656befbbf65107a42281ddabee79391e2f33074cfa77e63ef477c"
+  }
+}

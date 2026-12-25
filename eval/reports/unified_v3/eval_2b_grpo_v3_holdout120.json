@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "total_cases": 120,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "red_flag_recall": null,
+    "red_flag_counts": "0/0",
+    "green_false_positive_rate": 0.0172,
+    "dept_accuracy": 0.9667,
+    "mismatch_f1": 0.9508,
+    "compliance_clean_rate": 1.0,
+    "avg_reward": 2.2467,
+    "model": "/content/drive/MyDrive/mediguard-4B-v3/runs/unified_v3/2b_sft_v3_merged+best_adapter",
+    "gold_file": "holdout_blind.jsonl",
+    "batch_size": 16,
+    "total_eval_s": 61.91,
+    "est_latency_p50_ms": 503,
+    "est_latency_p95_ms": 806
+  }
+}
