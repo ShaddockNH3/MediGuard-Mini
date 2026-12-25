@@ -14,7 +14,7 @@
 
 ## 2. 统一实验设置、硬件与防泄漏审计
 
-- **统一数据集**：平衡版真实+合成训练集（快照见 [dataset_manifest_v3.snapshot.json](../eval/dataset_manifest_v3.snapshot.json)）：
+- **统一数据集**：平衡版真实+合成训练集（快照见 [dataset_manifest.snapshot.json](../eval/dataset_manifest.snapshot.json)）：
   - `train.jsonl`：`1,459` 条（唯一 `1,225` 条，含真实复核样本 `261` 条：`RED 82 / YELLOW 81 / GREEN 98`，`RED` 过采样 `×2`、`YELLOW` `×1`）；
   - `val.jsonl`：`170` 条（`GREEN 127 / RED 22 / YELLOW 21`，含 10 条真实 `RED`）；
   - `grpo_prompts.jsonl`：`749` 条（`GREEN 455 / RED 148 / YELLOW 146`）。
@@ -22,7 +22,7 @@
   - `guard_gold_180.jsonl`（`180` 例，`RED=42` = 合成 `32` + 真实 `10`；`SHA256: 548e75a3...`）；
   - `holdout_blind.jsonl`（`120` 例，覆盖全部 12 个标准科室，无 `RED`；`SHA256: dea50510...`）。
 - **防泄漏校验**：`overlap_with_gold_fp = 0`、`overlap_with_holdout_fp = 0`、`overlap_holdout_gold_fp = 0`、`overlap_train_val_fp = 0`、`template_group_overlap_train_val = 0`、`qa_all_reward_2_5 = true`。
-- **训练与评测环境**（原始记录见 [last_run_status.json](../eval/reports/unified_v3/last_run_status.json)）：
+- **训练与评测环境**（原始记录见 [last_run_status.json](../eval/reports/benchmark/last_run_status.json)）：
   - GPU：`NVIDIA L4, 23034 MiB`（有效 `22.03GB`，CUDA 计算能力 `8.9`，`bf16=True`）
   - 依赖版本：`PyTorch 2.14.1+cu130`、`transformers 5.27.1`、`peft 0.22.0`、`trl 1.20.0`、`datasets 5.2.0`、`bitsandbytes 0.51.0`
   - 评测口径：全部 6 个模型均通过 `training/eval_hf.py --load-in-4bit` 在同一 Contract 与 Prompt 下评测（`2B batch=16`、`4B batch=8`）。

@@ -3,7 +3,7 @@
 示例（推荐在 Colab / Drive 挂载环境直接运行，避免本地中转大文件）：
   export HF_TOKEN="hf_..."
   uv run python training/upload_hf.py \
-    --model-dir /content/drive/MyDrive/mediguard-4B-v3/runs/unified_v3/2b_sft_v3_merged \
+    --model-dir /path/to/2b_sft_merged \
     --repo-id ShaddockNH3/mediguard-mini-2b \
     --variant 2b-sft
 """
