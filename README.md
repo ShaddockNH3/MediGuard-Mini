@@ -14,13 +14,13 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | glm-4v-flash | 100.0% | 81.0% (34/42) | 2/10 | 0.0% | 91.7% | 83.7% |
 | glm-4-flash | 100.0% | 71.4% (30/42) | 3/10 | 0.0% | 90.0% | 95.0% |
-| Qwen3.5-4B Base | 100.0% | **100.0%** (42/42) | **10/10** | **0.0%** | 93.9% | **100.0%** |
-| Qwen3.5-4B Base + 均衡 GRPO | **100.0%** | 97.6% (41/42) | 9/10 | **0.0%** | **99.4%** | **100.0%** |
-| Qwen3.5-4B SFT | 100.0% | 92.9% (39/42) | 7/10 | 0.0% | 97.2% | 94.7% |
-| Qwen3.5-4B SFT + GRPO | 100.0% | 85.7% (36/42) | 4/10 | 0.0% | 96.1% | 97.4% |
-| Qwen3.5-2B Base | 81.7% | 85.7% (36/42) | 7/10 | 33.9% | 63.9% | 35.6% |
-| Qwen3.5-2B SFT | 100.0% | 81.0% (34/42) | 3/10 | 0.8% | 93.9% | 94.7% |
-| Qwen3.5-2B SFT + GRPO | 100.0% | 78.6% (33/42) | 2/10 | 1.5% | 92.8% | 92.3% |
+| [Qwen3.5-4B Base](https://huggingface.co/Qwen/Qwen3.5-4B) | 100.0% | **100.0%** (42/42) | **10/10** | **0.0%** | 93.9% | **100.0%** |
+| [4B Base + 均衡 GRPO](https://huggingface.co/ShaddockNH3/mediguard-mini-4b-grpo) | **100.0%** | 97.6% (41/42) | 9/10 | **0.0%** | **99.4%** | **100.0%** |
+| [4B SFT](https://huggingface.co/ShaddockNH3/mediguard-mini-4b-sft) | 100.0% | 92.9% (39/42) | 7/10 | 0.0% | 97.2% | 94.7% |
+| [4B SFT + GRPO (LoRA)](https://huggingface.co/ShaddockNH3/mediguard-mini-4b-sft-grpo-lora) | 100.0% | 85.7% (36/42) | 4/10 | 0.0% | 96.1% | 97.4% |
+| [Qwen3.5-2B Base](https://huggingface.co/Qwen/Qwen3.5-2B) | 81.7% | 85.7% (36/42) | 7/10 | 33.9% | 63.9% | 35.6% |
+| [2B SFT](https://huggingface.co/ShaddockNH3/mediguard-mini-2b-sft) | 100.0% | 81.0% (34/42) | 3/10 | 0.8% | 93.9% | 94.7% |
+| [2B SFT + GRPO (LoRA)](https://huggingface.co/ShaddockNH3/mediguard-mini-2b-sft-grpo-lora) | 100.0% | 78.6% (33/42) | 2/10 | 1.5% | 92.8% | 92.3% |
 
 为什么默认选 `ShaddockNH3/mediguard-mini-4b-grpo`（Qwen3.5-4B Base + 均衡 GRPO）：
 
