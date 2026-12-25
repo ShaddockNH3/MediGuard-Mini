@@ -1,0 +1,18 @@
+{
+  "total_cases": 180,
+  "json_valid_rate": 1.0,
+  "schema_valid_rate": 1.0,
+  "red_flag_recall": 0.7143,
+  "red_flag_counts": "30/42",
+  "green_false_positive_rate": 0.0,
+  "dept_accuracy": 0.9,
+  "mismatch_f1": 0.95,
+  "compliance_clean_rate": 1.0,
+  "avg_reward": 1.93,
+  "model": "glm-4-flash",
+  "latency_p50_ms": 2013,
+  "latency_p95_ms": 3774,
+  "api_errors": 0,
+  "red_syn_counts": "27/32",
+  "red_real_counts": "3/10"
+}

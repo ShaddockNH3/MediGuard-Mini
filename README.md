@@ -8,11 +8,12 @@
 
 ## 实测对比
 
-全部 6 个本地模型均在冻结考卷 `guard_gold_180`（RED=42，4-bit）上评测，硬件为 Colab NVIDIA L4 (22.5 GB)，PyTorch 2.14.1 / transformers 5.27.1 / trl 1.20.0。完整分项（`holdout_blind`、`val_170`）、系统级 A/B 与错例复盘见 [docs/EXPERIMENT_REPORT.md](docs/EXPERIMENT_REPORT.md)。
+全部模型均在冻结考卷 `guard_gold_180`（RED=42）上统一评测，本地模型为 4-bit 量化（Colab NVIDIA L4 22.5 GB，PyTorch 2.14.1 / transformers 5.27.1 / trl 1.20.0），云端 GLM 为直连 API（0 报错）。完整分项（`holdout_blind`、`val_170`）、系统级 A/B 与错例复盘见 [docs/EXPERIMENT_REPORT.md](docs/EXPERIMENT_REPORT.md)。
 
 | 模型 | Schema ↑ | 急危召回 ↑ | 真实 RED ↑ | 误报率 ↓ | 错科 F1 ↑ | P50 ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| glm-4v-flash (API)* | 98.9% | 94.6% (35/37) | — | 2.2% | 85.7% | — |
+| glm-4v-flash (API) | **100.0%** | 81.0% (34/42) | 2/10 | **0.0%** | 83.7% | 1634 ms |
+| glm-4-flash (API) | **100.0%** | 71.4% (30/42) | 3/10 | **0.0%** | 95.0% | 2013 ms |
 | Qwen3.5-4B Base | **100.0%** | **100.0%** (42/42) | **10/10** | **0.0%** | **100.0%** | 782 ms |
 | Qwen3.5-4B SFT | **100.0%** | 92.9% (39/42) | 7/10 | **0.0%** | 94.7% | 1286 ms |
 | Qwen3.5-4B SFT + GRPO | **100.0%** | 85.7% (36/42) | 4/10 | **0.0%** | 97.4% | 1249 ms |
@@ -20,7 +21,7 @@
 | Qwen3.5-2B SFT | **100.0%** | 81.0% (34/42) | 3/10 | 0.8% | 94.7% | 527 ms |
 | Qwen3.5-2B SFT + GRPO | **100.0%** | 78.6% (33/42) | 2/10 | 1.5% | 92.3% | 550 ms |
 
-*\*早期云端基线基于旧版 RED=37 考卷；配置 `ZHIPU_API_KEY` 后可用下方命令按 RED=42 重测 glm-4v-flash / glm-4.7。*
+*说明：已探测 `glm-4.7-flash`（429 访问量过大）与 `glm-4.7`（429 余额不足），暂无法完成评测。*
 
 主要结论：
 
