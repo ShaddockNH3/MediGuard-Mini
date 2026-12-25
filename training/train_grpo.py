@@ -66,6 +66,7 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, default=200)
     parser.add_argument("--num-generations", type=int, default=4)
     parser.add_argument("--max-completion-length", type=int, default=256)
+    parser.add_argument("--temperature", type=float, default=1.0, help="采样温度（提高到 1.0 有助打破 SFT 熵塌缩与零方差）")
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--grad-accum", type=int, default=8)
     parser.add_argument("--lr", type=float, default=1e-5)
@@ -169,6 +170,7 @@ def main() -> None:
         "learning_rate": args.lr,
         "num_generations": args.num_generations,
         "max_completion_length": args.max_completion_length,
+        "temperature": args.temperature,
         "logging_steps": 10,
         "save_steps": 50,
         "save_total_limit": 2,
