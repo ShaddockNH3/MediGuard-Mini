@@ -45,6 +45,32 @@ tags:
 
 代码与评测协议见 [MediGuard-Mini](https://github.com/ShaddockNH3/MediGuard-Mini)。仅供工程研究与预问诊分流参考，不构成医疗诊断或处方建议。
 """,
+    "4b-grpo-bal": """---
+language:
+- zh
+license: mit
+base_model: Qwen/Qwen3.5-4B
+tags:
+- medical
+- triage
+- grpo
+- mediguard
+---
+
+# MediGuard-Mini (Qwen3.5-4B Base + Balanced GRPO)
+
+基于 `Qwen/Qwen3.5-4B` **跳过 SFT 直接运行 GRPO** 得到的最佳微调权重：通过将真实对话内部 `GREEN : RED` 降采样至 `1.06:1`，并将训练期漏报 `RED` 净惩罚加重至 `-5.0`（100 steps，`temperature=1.0`），兼顾极高急危召回与科室分诊准确度。
+
+## 实测指标（统一 `-2.5` 评测口径）
+
+| 考卷 | Schema | 急危召回（合成 / 真实） | 正常误报 RED | 科室准确度 | 错科 F1 | Reward |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `guard_gold_180` (`RED=42`) | 100.0% | 97.6% (32/32 \| 9/10) | 0.0% | **99.4%** | **100.0%** | 2.3456 |
+| `holdout_blind` (120, 无 `RED`) | 100.0% | N/A | 0.9% | 95.0% | 95.1% | 2.1783 |
+| `val_170` (`RED=22`) | 100.0% | 86.4% (12/12 \| 7/10) | 3.9% | 90.0% | 94.7% | 2.0812 |
+
+叠加 `L1` 硬规则后，端到端 `guard_gold_180` 急危召回由 `59.5% (25/42)` 升至 `97.6% (41/42)`，`0.0%` 误报。仅供工程研究与预问诊分流参考，不构成医疗诊断或处方建议。
+""",
     "4b-sft": """---
 language:
 - zh
