@@ -6,7 +6,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.svg" />
-    <img src="./docs/assets/banner-light.svg" width="820" alt="MediGuard-Mini" />
+    <img src="./docs/assets/banner-light.svg" width="640" alt="MediGuard-Mini" />
   </picture>
 </p>
 
