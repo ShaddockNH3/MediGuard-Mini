@@ -124,8 +124,10 @@ def main() -> None:
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    cc_major = torch.cuda.get_device_capability(0)[0] if torch.cuda.is_available() else 0
+    use_bf16 = torch.cuda.is_available() and cc_major >= 8 and torch.cuda.is_bf16_supported()
     compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
+    print(f"CUDA compute capability major={cc_major} -> use_bf16={use_bf16}, compute_dtype={compute_dtype}")
     load_kwargs: dict[str, Any] = {"device_map": "auto", "trust_remote_code": True}
     if not args.no_4bit:
         load_kwargs["quantization_config"] = BitsAndBytesConfig(

@@ -17,7 +17,8 @@ def main() -> None:
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    dtype = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
+    cc_major = torch.cuda.get_device_capability(0)[0] if torch.cuda.is_available() else 0
+    dtype = torch.bfloat16 if (torch.cuda.is_available() and cc_major >= 8 and torch.cuda.is_bf16_supported()) else torch.float16
     base = AutoModelForCausalLM.from_pretrained(
         args.base_model,
         torch_dtype=dtype,
