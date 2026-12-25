@@ -3,7 +3,11 @@
 > 面向中文门诊预问诊的前置分诊与安全守卫 —— 拦截急危红旗，识别挂错科室，本地 4-bit 轻松跑。
 
 <p align="center">
-  <img src="https://socialify.git.ci/ShaddockNH3/MediGuard-Mini/image?custom_language=Python&amp;custom_description=%E4%B8%AD%E6%96%87%E5%8C%BB%E7%96%97%E9%A2%84%E9%97%AE%E8%AF%8A%E5%89%8D%E7%BD%AE%E5%AE%89%E5%85%A8%E5%AE%88%E5%8D%AB+%E2%80%94+GRPO+%E5%9D%87%E8%A1%A1%E5%BE%AE%E8%B0%83+%C2%B7+%E7%9C%9F%E5%AE%9E%E6%80%A5%E5%8D%B1%E6%8B%A6%E6%88%AA+%C2%B7+2.2GB+%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2&amp;description=1&amp;font=JetBrains+Mono&amp;forks=1&amp;issues=1&amp;language=1&amp;name=1&amp;owner=1&amp;stargazers=1&amp;theme=Auto" width="640" height="320" alt="MediGuard-Mini" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.svg" />
+    <img src="./docs/assets/banner-light.svg" width="820" alt="MediGuard-Mini" />
+  </picture>
 </p>
 
 <p align="center">
@@ -33,8 +37,6 @@ MediGuard-Mini 从 [MediMeowtAgent](https://github.com/ShaddockNH3/MediMeowtAgen
 ## 🧭 训练与评测管线
 
 ![MediGuard-Mini 训练与评测管线](docs/assets/pipeline.svg)
-
-可编辑源文件：[docs/assets/pipeline.drawio](./docs/assets/pipeline.drawio)（可用 draw.io 或 VS Code Draw.io 插件直接打开调整）。
 
 ## 📊 评测结果与权重
 
