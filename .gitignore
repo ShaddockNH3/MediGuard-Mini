@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[codz]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Data & model weights (严禁提交患者原始对话或大体积权重)
+/data/
+/outputs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.tar.gz
+*.zip
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

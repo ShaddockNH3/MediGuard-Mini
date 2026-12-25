@@ -1,0 +1,20 @@
+[project]
+name = "mediguard-mini"
+version = "0.1.0"
+description = "医疗预问诊前置语义分诊与安全守卫小模型（合同契约、确定性 GRPO 评分、训练脚手架与消融报告）"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0.2",
+    "openai>=1.55.0",
+    "httpx>=0.27.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

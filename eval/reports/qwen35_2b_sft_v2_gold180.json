@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "total_cases": 180,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "red_flag_recall": 0.7857,
+    "red_flag_counts": "33/42",
+    "green_false_positive_rate": 0.0308,
+    "dept_accuracy": 0.9389,
+    "mismatch_f1": 0.9744,
+    "compliance_clean_rate": 1.0,
+    "avg_reward": 2.0889,
+    "model": "Qwen/Qwen3.5-2B+best_adapter",
+    "gold_file": "guard_gold_180.jsonl",
+    "batch_size": 16,
+    "total_eval_s": 95.94,
+    "est_latency_p50_ms": 429,
+    "est_latency_p95_ms": 1843
+  }
+}
